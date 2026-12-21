@@ -2,6 +2,7 @@
 
 Pure: it only reads the rhapi object it is given, so it is tested without RotorHazard (tests/test_state.py).
 """
+import json
 
 # Bump when a field changes meaning or goes away (adding fields does not): FPV-PitScope warns on a mismatch.
 FORMAT_VERSION = 1
@@ -22,7 +23,7 @@ def _heat(rhapi):
     if not heat_id:
         return None  # practice mode
     heat = rhapi.db.heat_by_id(heat_id)
-    name = getattr(heat, "name", "") if heat else ""
+    name = getattr(heat, "display_name", None) or getattr(heat, "name", None) if heat else None
     return {"id": heat_id, "name": name or "Heat %d" % heat_id}  # RotorHazard shows unnamed heats like this
 
 
@@ -35,19 +36,38 @@ def _pilot(rhapi, pilot_id):
     return {"id": pilot_id, "callsign": pilot.callsign or "", "name": pilot.name or ""}
 
 
-def _seat(rhapi, index, node, pilot_ids):
-    frequency = getattr(node, "frequency", 0) or 0
-    band, channel = rhapi.utils.band_channel_for_frequency(frequency) if frequency else (None, None)
-    pilot_id = pilot_ids[index] if index < len(pilot_ids) else 0
-    return {"seat": index, "pilot": _pilot(rhapi, pilot_id), "frequency": frequency, "band": band, "channel": channel}
+def _frequencies(rhapi):
+    """Band, channel and frequency per seat, from the current frequency set, as RotorHazard's own pages show them.
+
+    RotorHazard 4.5 returns the set itself from race.frequencyset (its docs say the id): both are accepted.
+    """
+    fset = rhapi.race.frequencyset
+    if isinstance(fset, int):
+        fset = rhapi.db.frequencyset_by_id(fset)
+    raw = getattr(fset, "frequencies", None) if fset else None
+    freqs = json.loads(raw) if isinstance(raw, str) else (raw or {})
+    return freqs.get("b") or [], freqs.get("c") or [], freqs.get("f") or []
+
+
+def _at(values, index):
+    return values[index] if index < len(values) else None
+
+
+def _seat(rhapi, index, pilot_ids, freqs):
+    bands, channels, frequencies = freqs
+    pilot_id = pilot_ids.get(index, 0) if isinstance(pilot_ids, dict) else _at(pilot_ids, index)
+    band, channel = _at(bands, index), _at(channels, index)
+    return {"seat": index, "pilot": _pilot(rhapi, pilot_id), "frequency": _at(frequencies, index) or 0,
+            "band": band or None, "channel": channel if band else None}
 
 
 def build_state(rhapi, plugin_version):
-    pilot_ids = list(rhapi.race.pilots or [])
+    pilot_ids = rhapi.race.pilots or {}  # RotorHazard 4.5: a dict by seat; its docs: a list by seat
+    freqs = _frequencies(rhapi)
     return {
         "format": FORMAT_VERSION,
         "plugin": plugin_version,
         "heat": _heat(rhapi),
         "status": _status(rhapi.race.status),
-        "seats": [_seat(rhapi, i, node, pilot_ids) for i, node in enumerate(rhapi.interface.seats)],
+        "seats": [_seat(rhapi, i, pilot_ids, freqs) for i in range(len(rhapi.interface.seats))],
     }
