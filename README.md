@@ -16,7 +16,10 @@ From RotorHazard: **Settings → Plugins → Community Plugins**, search for *FP
 By hand: copy `custom_plugins/fpvpitscope/` into the `plugins` folder of RotorHazard's data directory (usually
 `~/rh-data/plugins/`) and restart RotorHazard.
 
-Then in FPV-PitScope, on the Race tab, enter the timer's address (for example `http://192.168.1.50:5000`).
+Then in FPV-PitScope (desktop app), on the **Race** tab: **Edit...** next to the heat, write the timer's address in
+**RotorHazard** (for example `192.168.1.50`; port 5000 if none is given) and choose **RotorHazard** as the heat.
+Its pilots and channels are pinned while no race is running, and the race starts and stops with RotorHazard's.
+The web version of FPV-PitScope cannot reach the timer (it runs over https and the browser blocks plain http).
 
 ## What it serves
 
@@ -68,8 +71,11 @@ El plugin solo lee: nunca cambia mangas, pilotos, frecuencias ni carreras en Rot
 
 **Instalación:** desde RotorHazard, **Settings → Plugins → Community Plugins**, buscando *FPV-PitScope* (cuando esté
 en el catálogo); o a mano, copiando `custom_plugins/fpvpitscope/` en la carpeta `plugins` de los datos de
-RotorHazard (normalmente `~/rh-data/plugins/`) y reiniciándolo. Después, en FPV-PitScope, en la pestaña de carrera,
-se escribe la dirección del cronometrador (por ejemplo `http://192.168.1.50:5000`).
+RotorHazard (normalmente `~/rh-data/plugins/`) y reiniciándolo. Después, en FPV-PitScope (app de escritorio), en la pestaña
+**Race**: **Edit...** junto a la manga, se escribe la dirección del cronometrador en **RotorHazard** (por ejemplo
+`192.168.1.50`; sin puerto, el 5000) y se elige **RotorHazard** como manga. Sus pilotos y canales se fijan mientras
+no hay carrera, y la carrera empieza y para con la de RotorHazard. La versión web de FPV-PitScope no puede llegar al
+cronometrador (va por https y el navegador no deja pedir a un http).
 
 **Qué sirve:** `GET /fpvpitscope/state`, con el JSON de arriba: la manga (`null` en práctica), el estado (`ready`,
 `staging`, `racing` o `done`) y un puesto por nodo receptor, con su piloto (`null` si está vacío) y su frecuencia,
