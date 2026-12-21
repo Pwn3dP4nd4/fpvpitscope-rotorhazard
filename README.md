@@ -1,0 +1,76 @@
+# FPV-PitScope for RotorHazard
+
+A [RotorHazard](https://github.com/RotorHazard/RotorHazard) plugin for
+[FPV-PitScope](https://github.com/Pwn3dP4nd4/FPV-PitScope), the 5.8 GHz analog video receiver and spectrum analyzer
+for the pits. With it, FPV-PitScope follows the timer:
+
+- it takes the pilots of the current heat with their channels, so you don't type them twice;
+- it starts and stops its race monitor when RotorHazard starts and stops the race.
+
+The plugin only reads. It never changes heats, pilots, frequencies or races in RotorHazard.
+
+## Install
+
+From RotorHazard: **Settings → Plugins → Community Plugins**, search for *FPV-PitScope* (once it is listed).
+
+By hand: copy `custom_plugins/fpvpitscope/` into the `plugins` folder of RotorHazard's data directory (usually
+`~/rh-data/plugins/`) and restart RotorHazard.
+
+Then in FPV-PitScope, on the Race tab, enter the timer's address (for example `http://192.168.1.50:5000`).
+
+## What it serves
+
+`GET /fpvpitscope/state` on RotorHazard's web server (port 5000 by default):
+
+```json
+{
+  "format": 1,
+  "plugin": "0.1.0",
+  "heat": {"id": 3, "name": "Heat 3"},
+  "status": "racing",
+  "seats": [
+    {"seat": 0, "pilot": {"id": 5, "callsign": "Ana", "name": "Ana P"}, "frequency": 5658, "band": "R", "channel": 1},
+    {"seat": 1, "pilot": null, "frequency": 5732, "band": "R", "channel": 3}
+  ]
+}
+```
+
+- `format`: changes only when a field changes meaning or goes away; FPV-PitScope warns when it does not match.
+- `heat`: `null` in practice mode.
+- `status`: `ready`, `staging`, `racing` or `done`.
+- `seats`: one per receiver node. `pilot` is `null` when the seat is empty; `frequency` is `0` and `band` and
+  `channel` are `null` when the node is off or on a frequency outside the bands.
+
+The endpoint needs no login, like RotorHazard's public pages: it shows the same heat and pilots.
+
+## Development
+
+```sh
+python -m unittest discover -s tests
+```
+
+The tests build the state from a fake `rhapi`, so they run without RotorHazard.
+
+## License
+
+MIT.
+
+## Español
+
+Plugin de [RotorHazard](https://github.com/RotorHazard/RotorHazard) para
+[FPV-PitScope](https://github.com/Pwn3dP4nd4/FPV-PitScope), el receptor de vídeo analógico de 5,8 GHz y analizador
+de espectro para boxes. Con él, FPV-PitScope sigue al cronometrador:
+
+- toma los pilotos de la manga actual con sus canales, sin escribirlos dos veces;
+- empieza y para su vigilancia de carrera cuando RotorHazard empieza y para la carrera.
+
+El plugin solo lee: nunca cambia mangas, pilotos, frecuencias ni carreras en RotorHazard.
+
+**Instalación:** desde RotorHazard, **Settings → Plugins → Community Plugins**, buscando *FPV-PitScope* (cuando esté
+en el catálogo); o a mano, copiando `custom_plugins/fpvpitscope/` en la carpeta `plugins` de los datos de
+RotorHazard (normalmente `~/rh-data/plugins/`) y reiniciándolo. Después, en FPV-PitScope, en la pestaña de carrera,
+se escribe la dirección del cronometrador (por ejemplo `http://192.168.1.50:5000`).
+
+**Qué sirve:** `GET /fpvpitscope/state`, con el JSON de arriba: la manga (`null` en práctica), el estado (`ready`,
+`staging`, `racing` o `done`) y un puesto por nodo receptor, con su piloto (`null` si está vacío) y su frecuencia,
+banda y canal. No pide contraseña, como las páginas públicas de RotorHazard.
