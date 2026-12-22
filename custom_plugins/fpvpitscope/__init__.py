@@ -1,4 +1,4 @@
-"""FPV-PitScope link: serves the current heat, its pilots and channels, and the race status as JSON.
+"""FPV-PitScope link: serves the current heat, its pilots, channels and laps, and the race status as JSON.
 
 FPV-PitScope (https://github.com/Pwn3dP4nd4/FPV-PitScope) polls GET /fpvpitscope/state to follow the heat and to
 start and stop its race monitor with RotorHazard. Read only: nothing here changes RotorHazard.
