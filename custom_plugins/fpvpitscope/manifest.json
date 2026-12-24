@@ -1,8 +1,8 @@
 {
   "domain": "fpvpitscope",
   "name": "FPV-PitScope",
-  "description": "Shares the current heat (pilots and channels) and the race status with FPV-PitScope, the 5.8 GHz video receiver and spectrum analyzer for the pits.",
-  "version": "0.1.0",
+  "description": "Shares the current heat (pilots and channels), the race status and the laps with FPV-PitScope, the 5.8 GHz video receiver and spectrum analyzer for the pits.",
+  "version": "0.2.0",
   "required_rhapi_version": "1.0",
   "author": "Pwn3dP4nd4",
   "author_uri": "https://github.com/Pwn3dP4nd4",
