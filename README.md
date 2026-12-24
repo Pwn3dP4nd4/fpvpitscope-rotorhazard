@@ -12,6 +12,8 @@ The plugin only reads. It never changes heats, pilots, frequencies or races in R
 
 ## Install
 
+It needs RotorHazard 4.3 or later.
+
 From RotorHazard: **Settings → Plugins → Community Plugins**, search for *FPV-PitScope* (once it is listed).
 
 By hand: copy `custom_plugins/fpvpitscope/` into the `plugins` folder of RotorHazard's data directory (usually
@@ -78,7 +80,7 @@ de espectro para boxes. Con él, FPV-PitScope sigue al cronometrador:
 
 El plugin solo lee: nunca cambia mangas, pilotos, frecuencias ni carreras en RotorHazard.
 
-**Instalación:** desde RotorHazard, **Settings → Plugins → Community Plugins**, buscando *FPV-PitScope* (cuando esté
+**Instalación** (RotorHazard 4.3 o posterior): desde RotorHazard, **Settings → Plugins → Community Plugins**, buscando *FPV-PitScope* (cuando esté
 en el catálogo); o a mano, copiando `custom_plugins/fpvpitscope/` en la carpeta `plugins` de los datos de
 RotorHazard (normalmente `~/rh-data/plugins/`) y reiniciándolo. Después, en FPV-PitScope (app de escritorio), en la pestaña
 **Race**: **Edit...** junto a la manga, se escribe la dirección del cronometrador en **RotorHazard** (por ejemplo
