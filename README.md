@@ -14,7 +14,23 @@ The plugin only reads. It never changes heats, pilots, frequencies or races in R
 
 It needs RotorHazard 4.3 or later.
 
-From RotorHazard: **Settings → Plugins → Community Plugins**, search for *FPV-PitScope*.
+From RotorHazard, with internet access:
+
+1. In **Settings**, open **Plugins** and press **Browse Community Plugins**.
+
+   <img src="docs/install/1-settings.png" width="700" alt="The Plugins section of RotorHazard's settings">
+
+2. Open **Utilities**, find *FPV-PitScope* and press **Install**. The list can take a while to load.
+
+   <img src="docs/install/2-install.png" width="700" alt="FPV-PitScope in the list of community plugins, with its Install button">
+
+3. Press **Restart** in the bar that appears at the top, and confirm.
+
+   <img src="docs/install/3-restart.png" width="700" alt="The bar that asks to restart RotorHazard">
+
+4. Back in **Settings → Plugins**, it shows as **Loaded**.
+
+   <img src="docs/install/4-loaded.png" width="700" alt="FPV-PitScope loaded in RotorHazard">
 
 By hand: copy `custom_plugins/fpvpitscope/` into the `plugins` folder of RotorHazard's data directory (usually
 `~/rh-data/plugins/`) and restart RotorHazard.
@@ -80,9 +96,28 @@ de espectro para boxes. Con él, FPV-PitScope sigue al cronometrador:
 
 El plugin solo lee: nunca cambia mangas, pilotos, frecuencias ni carreras en RotorHazard.
 
-**Instalación** (RotorHazard 4.3 o posterior): desde RotorHazard, **Settings → Plugins → Community Plugins**, buscando *FPV-PitScope*;
-o a mano, copiando `custom_plugins/fpvpitscope/` en la carpeta `plugins` de los datos de
-RotorHazard (normalmente `~/rh-data/plugins/`) y reiniciándolo. Después, en FPV-PitScope (app de escritorio), en la pestaña
+**Instalación** (RotorHazard 4.3 o posterior), desde RotorHazard y con internet:
+
+1. En **Settings**, abre **Plugins** y pulsa **Browse Community Plugins**.
+
+   <img src="docs/install/1-settings.png" width="700" alt="El apartado Plugins de los ajustes de RotorHazard">
+
+2. Abre **Utilities**, busca *FPV-PitScope* y pulsa **Install**. La lista puede tardar un poco en cargar.
+
+   <img src="docs/install/2-install.png" width="700" alt="FPV-PitScope en la lista de plugins, con su botón Install">
+
+3. Pulsa **Restart** en la barra que sale arriba y confirma.
+
+   <img src="docs/install/3-restart.png" width="700" alt="La barra que pide reiniciar RotorHazard">
+
+4. De vuelta en **Settings → Plugins**, aparece como **Loaded**.
+
+   <img src="docs/install/4-loaded.png" width="700" alt="FPV-PitScope cargado en RotorHazard">
+
+O a mano: copia `custom_plugins/fpvpitscope/` en la carpeta `plugins` de los datos de RotorHazard (normalmente
+`~/rh-data/plugins/`) y reinícialo.
+
+Después, en FPV-PitScope (app de escritorio), en la pestaña
 **Race**: **Edit...** junto a la manga, se escribe la dirección del cronometrador en **RotorHazard** (por ejemplo
 `192.168.1.50`; sin puerto, el 5000) y se elige **RotorHazard** como manga. Sus pilotos y canales se fijan mientras
 no hay carrera, y la carrera empieza y para con la de RotorHazard. La versión web de FPV-PitScope no puede llegar al
